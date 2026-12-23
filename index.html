@@ -1,241 +1,105 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Graham Stodolski</title>
-    <meta name="description" content="Product Manager based in NYC." />
-    <meta property="og:title" content="Graham Stodolski" />
-    <meta property="og:description" content="Product Manager based in NYC." />
-    <meta property="og:type" content="website" />
-    <meta property'og:image" content="https://grahamstodolski.com/img/favicon.png" />
-    <meta property="og:url" content="https://grahamstodolski.com" />
-    <meta name="theme-color" content="#663399" />
-    <link rel="icon" href="img/favicon.png" type="image/png" />
-    <link rel="apple-touch-icon" href="/icons/icon-192x192.png" />
-    <link rel="stylesheet" href="style.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Graham Stodolski</title>
+  <meta name="description" content="AI product manager based in NYC.">
+  <meta property="og:title" content="Graham Stodolski">
+  <meta property="og:description" content="AI product manager based in NYC.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://grahamstodolski.com/img/favicon.png">
+  <meta property="og:url" content="https://grahamstodolski.com">
+  <meta name="theme-color" content="#fbfaf5">
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&amp;family=Hedvig+Letters+Serif:opsz@12..24&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
 </head>
-
-<body>
-    <div class="relative">
-        <svg class="hidden fixed transform right-0 top-0 z-0 xl:block" width="300" height="900" fill="none" viewBox="0 0 300 900">
-            <defs>
-                <pattern id="dot-pattern" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
-                <rect x="0" y="0" width="4" height="4" fill="#edf2f7"></rect>
-                </pattern>
-            </defs>
-            <rect width="300" height="900" fill="url(#dot-pattern)"></rect>
-        </svg>
-
-    <div class="p-8 relative max-w-screen-xl xs:p-24">
-      <div class="block mb-6 md:flex">
-        <div class="w-full max-w-150">
-          <a href="https://linkedin.com/in/grahamstodolski">
-            <div class="rounded-full transform transition-all duration-150 hover:scale-105">
-              <picture>
-                <source type="image/png" srcset="img/favicon.png 250w" sizes="100vw">
-                <img class="opacity-1" sizes="100vw" decoding="async" loading="lazy" src="img/favicon.png" alt="Graham Stodolski">
-              </picture>
+<body class="pg">
+  <header class="in top"><a href="https://linkedin.com/in/grahamstodolski"><img class="g" src="img/favicon.png" width="32" height="32" alt="Graham Stodolski on LinkedIn"></a>
+    <nav aria-label="Links"><a href="https://linkedin.com/in/grahamstodolski">LinkedIn</a><a href="https://github.com/gstodolski">GitHub</a><a href="mailto:grahamstodolski@gmail.com">Email</a><a href="https://letterboxd.com/grahamstodolski/">Letterboxd</a><a class="cv" href="Graham-Stodolski-Resume.pdf">Resume</a>
+    </nav>
+  </header>
+  <main>
+    <h1 class="sr">Graham Stodolski</h1>
+    <canvas id="wall" role="img" aria-label="A Brooklyn subway station wall: white glazed tile, a mosaic band, and a mosaic sign that reads Graham Stodolski."></canvas>
+    <div class="in">
+      <section class="row lead" id="about">
+        <div>
+          <p class="role se">AI product manager based in NYC</p>
+        </div>
+        <div class="bio">
+          <h2 class="sr">About me</h2>
+          <p>Born and raised in Brooklyn, NY. Graduated from Yale with a B.S. in Computer Science.</p>
+          <p>Results-driven product manager with a background in software engineering, finance, and growing startups.</p>
+          <p><a href="mailto:grahamstodolski@gmail.com">Ask me about:</a> playing the saxophone, classic Hollywood movies, chicken parm.</p>
+          <nav class="more" aria-label="More links"><a href="https://linkedin.com/in/grahamstodolski">LinkedIn</a><a href="https://github.com/gstodolski">GitHub</a><a href="mailto:grahamstodolski@gmail.com">Email</a><a href="https://letterboxd.com/grahamstodolski/">Letterboxd</a>
+          </nav>
+        </div>
+      </section>
+      <section class="row sec">
+        <h2>Experience</h2>
+        <div>
+          <div class="it">
+            <div class="hd">
+              <h3><a href="https://www.actively.ai/">Agent Product Manager @ Actively AI</a></h3><span>Jan 2026 – Present</span>
             </div>
-          </a>
-        </div>
-        <div class="flex-none pt-6 md:pt-1 md:flex-1 md:pl-20">
-            <h1 class="text-5xl text-gray-900 font-bold leading-tight hover:text-black">
-                <a href="https://linkedin.com/in/grahamstodolski">Graham Stodolski</a>
-            </h1>
-            <p class="text-gray-600">AI product manager based in NYC</p>
-            <ul class="mt-6 uppercase tracking-wider">
-                <li class="inline list-none pr-4">
-                    <a class="inline-block py-2 font-semibold text-xs text-gray-600 hover:text-blue" href="Graham-Stodolski-Resume.pdf">Resume</a>
-                </li>
-                <li class="inline list-none pr-4">
-                    <a class="inline-block py-2 font-semibold text-xs text-gray-600 hover:text-blue" href="https://linkedin.com/in/grahamstodolski">LinkedIn</a>
-                </li>
-                <li class="inline list-none pr-4">
-                    <a class="inline-block py-2 font-semibold text-xs text-gray-600 hover:text-blue" href="https://github.com/gstodolski">GitHub</a>
-                </li>
-                <li class="inline list-none pr-4">
-                    <a class="inline-block py-2 font-semibold text-xs text-gray-600 hover:text-blue" href="mailto:grahamstodolski@gmail.com">Email</a>
-                </li>
-                <li class="inline list-none pr-4">
-                    <a class="inline-block py-2 font-semibold text-xs text-gray-600 hover:text-blue" href="https://letterboxd.com/grahamstodolski/">Letterboxd</a>
-                </li>
-                <!-- <li class="inline list-none pr-4">
-                    <a class="inline-block py-2 font-semibold text-xs text-gray-600 hover:text-blue" href="/blog/">Blog</a>
-                </li> -->
-            </ul>
-        </div>
-    </div>
-
-      <!-- About Me -->
-    <section class="block pt-12 md:flex" id="about">
-        <div class="pb-6 md:w-full md:max-w-150 md:p-0">
-            <h2 class="font-xs font-light tracking-widest text-sm text-gray-600 leading-normal uppercase">About Me</h2>
-        </div>
-        <div class="flex-none text-lg text-gray-600 font-light md:flex-1 md:pl-20">
-            <div class="mb-6">
-            <p>Born and raised in Brooklyn, NY. Graduated from Yale with a B.S. in Computer Science.</p>
-            <p>Results-driven product manager with a background in software engineering, finance, and growing startups.</p>
-            <p><a class="hover:underline hover:text-blue" href="mailto:grahamstodolski@gmail.com">Ask me about:</a> playing the saxophone, classic Hollywood movies, chicken parm.</p>
-            </div>
-        </div>
-    </section>
-
-      <!-- Experience -->
-      <section class="block pt-12 md:flex" id="experience">
-        <div class="pb-6 md:w-full md:max-w-150 md:p-0">
-          <h2 class="font-xs font-light tracking-widest text-sm text-gray-600 leading-normal uppercase">Experience</h2>
-        </div>
-        <div class="flex-none text-lg text-gray-600 font-light md:flex-1 md:pl-20">
-          <div class="mb-6">
-            <div class="flex justify-between items-baseline">
-              <h3 class="font-semibold text-gray-900 pb-1 hover:underline hover:text-black">
-                <a href="https://www.actively.ai/">Agent Product Manager @ Actively AI</a>
-              </h3>
-              <span class="text-sm text-gray-500 font-light pr-8 hidden md:block">Jan 26 - Present</span>
-            </div>
-            <p class="pr-4">
-                Building AI GTM agents that transform how enterprise sales teams work.
-            </p>
+            <p>Building AI GTM agents that transform how enterprise sales teams work.</p>
           </div>
-          <div class="mb-6">
-            <div class="flex justify-between items-baseline">
-              <h3 class="font-semibold text-gray-900 pb-1 hover:underline hover:text-black">
-                <a href="https://reverencecapital.com">Associate @ Reverence Capital Partners</a>
-              </h3>
-              <span class="text-sm text-gray-500 font-light pr-8 hidden md:block">Feb 25 - Jan 26</span>
+          <div class="it">
+            <div class="hd">
+              <h3><a href="https://reverencecapital.com">Associate @ Reverence Capital Partners</a></h3><span>Feb 2025 – Jan 2026</span>
             </div>
-            <p class="pr-4">
-                Investment professional focused on specialty finance at an asset-backed credit fund. 
-                <!-- Building software to analyze complex data, underwriting investments, and improving team processes to deploy capital more efficiently and effectively. -->
-            </p>
+            <p>Investment professional focused on specialty finance at an asset-backed credit fund.</p>
           </div>
-          <div class="mb-6">
-            <div class="flex justify-between items-baseline">
-              <h3 class="font-semibold text-gray-900 pb-1 hover:underline hover:text-black">
-                <a href="https://teamshares.com">Product Manager @ Teamshares</a>
-              </h3>
-              <span class="text-sm text-gray-500 font-light pr-8 hidden md:block">Sep 20 - Jan 25</span>
+          <div class="it">
+            <div class="hd">
+              <h3><a href="https://teamshares.com">Product Manager @ Teamshares</a></h3><span>Sep 2020 – Jan 2025</span>
             </div>
-            <p class="pr-4">
-                Joined as employee #10 to help build a fintech startup that makes small businesses employee owned.
-                <!-- Led a 6-person team to develop and launch cap table management software, helping create $35M in wealth for 2,100+ employee owners. -->
-            </p>
+            <p>Joined as employee #10 to help build a fintech startup that makes small businesses employee owned.</p>
           </div>
-          <div class="mb-6">
-            <div class="flex justify-between items-baseline">
-              <h3 class="font-semibold text-gray-900 pb-1 hover:underline hover:text-black">
-                <a href="https://interactive-machines.gitlab.io/">AI Research Assistant @ Yale Interactive Machines Group</a>
-              </h3>
-              <span class="text-sm text-gray-500 font-light pr-8 hidden md:block">May 20 - Aug 20</span>
+          <div class="it">
+            <div class="hd">
+              <h3><a href="https://interactive-machines.gitlab.io/">AI Research Assistant @ Yale Interactive Machines Group</a></h3><span>May 2020 – Aug 2020</span>
             </div>
-            <p class="pr-4">Recipient of Yale First-Year Summer Research Fellowship in the Sciences and Engineering to study human-computer interaction with cooperative AI agents. Work published in HAI '20.</p>
+            <p>Recipient of Yale First-Year Summer Research Fellowship in the Sciences and Engineering to study human-computer interaction with cooperative AI agents. Work published in HAI '20.</p>
           </div>
-          <div class="mb-6">
-            <div class="flex justify-between items-baseline">
-              <h3 class="font-semibold text-gray-900 pb-1">
-                <span">Software Engineer @ dcyphr</span>
-              </h3>
-              <span class="text-sm text-gray-500 font-light pr-8 hidden md:block">Sep 19 - Sep 20</span>
+          <div class="it">
+            <div class="hd">
+              <h3>Software Engineer @ dcyphr</h3><span>Sep 2019 – Sep 2020</span>
             </div>
-            <p class="pr-4">Founding member of startup to make scientific papers more accessible with open-source summaries.</p>
+            <p>Founding member of startup to make scientific papers more accessible with open&#8209;source summaries.</p>
           </div>
         </div>
       </section>
-
-      <!-- Education -->
-      <section class="block pt-12 md:flex" id="education">
-        <div class="pb-6 md:w-full md:max-w-150 md:p-0">
-          <h2 class="font-xs font-light tracking-widest text-sm text-gray-600 leading-normal uppercase">Education</h2>
-        </div>
-        <div class="flex-none text-lg text-gray-600 font-light md:flex-1 md:pl-20">
-          <div class="mb-6">
-            <h3 class="font-semibold text-gray-900 pb-1 hover:underline hover:text-black">
-              <a href="https://yale.edu">Yale University</a>
-            </h3>
-            <p>B.S. in Computer Science (Cum Laude, Distinction in Major)</p>
-            <p>Member of Yale School of Music Jazz Ensemble, board member and mentor for CS education club Code Haven, board member for Undergraduate Jazz Collective.</p>
-          </div>
+      <section class="row sec">
+        <h2>Education</h2>
+        <div class="it">
+          <h3><a href="https://yale.edu">Yale University</a></h3>
+          <p>B.S. in Computer Science (Cum Laude, Distinction in Major)</p>
+          <p>Member of Yale School of Music Jazz Ensemble, board member and mentor for CS education club Code Haven, board member for Undergraduate Jazz Collective.</p>
         </div>
       </section>
-
-      <!-- Projects -->
-      <!-- <section class="block pt-12 md:flex">
-        <div class="pb-6 md:w-full md:max-w-150 md:p-0">
-          <h2 class="font-xs font-light tracking-widest text-sm text-gray-600 leading-normal uppercase">Projects</h2>
-        </div>
-        <div class="flex-none text-lg text-gray-600 font-light md:flex-1 md:pl-20">
-          <div class="mb-6">
-            <h3 class="font-semibold text-gray-900 pb-1 hover:underline hover:text-black">
-              <a href="https://github.com/RyanFitzgerald/devfolio">Devfolio</a>
-            </h3>
-            <p>A zero-config and blazing fast personal site + blog built with GatsbyJs and TailwindCSS</p>
+      <section class="row sec">
+        <h2>Skills</h2>
+        <div>
+          <div class="it">
+            <h3>Product Management</h3>
+            <p>Product vision and roadmapping, product lifecycle management, user-centered design, setting KPIs, stakeholder management, cross-functional collaboration, communication and presentation, data analysis</p>
           </div>
-          <div class="mb-6">
-            <h3 class="font-semibold text-gray-900 pb-1 hover:underline hover:text-black">
-              <a href="https://extensionkit.io/?ref=devfolio">ExtensionKit</a>
-            </h3>
-            <p>Kit to jump-start your Chrome extension projects with a variety of battle-tested starter templates</p>
+          <div class="it">
+            <h3>Languages, Frameworks, &amp; Tools</h3>
+            <p>Python, Ruby on Rails, C, SQL, Javascript, HTML/CSS, Bloomberg, Intex, AI research</p>
           </div>
-          <div class="mb-6">
-            <h3 class="font-semibold text-gray-900 pb-1 hover:underline hover:text-black">
-              <a href="https://github.com/RyanFitzgerald/devfolio">Another Cool Project</a>
-            </h3>
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit ducimus perferendis</p>
-          </div>
-        </div>
-      </section> -->
-
-      <!-- Blog Posts -->
-      <!-- <section class="block pt-12 md:flex">
-        <div class="pb-6 md:w-full md:max-w-150 md:p-0">
-          <h2 class="font-xs font-light tracking-widest text-sm text-gray-600 leading-normal uppercase">Latest Posts</h2>
-        </div>
-        <div class="flex-none text-lg text-gray-600 font-light md:flex-1 md:pl-20">
-          <div class="mb-6">
-            <h3 class="font-semibold text-gray-900 pb-1 hover:underline hover:text-black">
-              <a href="/blog/my-fourth-blog/">My Fourth Blog Post</a>
-            </h3>
-            <p>Unde reprehenderit inventore sunt, consequatur</p>
-          </div>
-          <div class="mb-6">
-            <h3 class="font-semibold text-gray-900 pb-1 hover:underline hover:text-black">
-              <a href="/blog/my-third-blog/">My Third Blog Post</a>
-            </h3>
-            <p>Dolor inventore quasi necessitatibus odio eaque doloribus</p>
-          </div>
-          <div class="mb-6">
-            <h3 class="font-semibold text-gray-900 pb-1 hover:underline hover:text-black">
-              <a href="/blog/my-second-blog/">My Second Blog Post</a>
-            </h3>
-            <p>Ratione dolore sequi in animi obcaecati incidunt reprehenderit illo repellat</p>
-          </div>
-          <div class="mb-6">
-            <h3 class="font-semibold text-gray-900 pb-1 hover:underline hover:text-black">
-              <a href="/blog/my-first-blog/">My First Blog Post</a>
-            </h3>
-            <p>Ducimus perferendis porro cumque ea error ab voluptatem</p>
-          </div>
-        </div>
-      </section> -->
-
-      <!-- Skills -->
-      <section class="block pt-12 md:flex" id="skills">
-        <div class="pb-6 md:w-full md:max-w-150 md:p-0">
-          <h2 class="font-xs font-light tracking-widest text-sm text-gray-600 leading-normal uppercase">Skills</h2>
-        </div>
-        <div class="flex-none text-lg text-gray-600 font-light md:flex-1 md:pl-20">
-            <div class="mb-6">
-                <h3 class="font-semibold text-gray-900 pb-1">Product Management</h3>
-                <p>Product vision and roadmapping, product lifecycle management, user-centered design, setting KPIs, stakeholder management, cross-functional collaboration, communication and presentation, data analysis</p>
-            </div>
-            <div class="mb-6">
-                <h3 class="font-semibold text-gray-900 pb-1">Languages, Frameworks, &amp; Tools</h3>
-                <p>Python, Ruby on Rails, C, SQL, Javascript, HTML/CSS, Bloomberg, Intex, AI research</p>
-            </div>
         </div>
       </section>
     </div>
-  </div>
+    <div class="base" aria-hidden="true">
+    </div>
+  </main>
+<script src="wall.js"></script>
 </body>
 </html>
