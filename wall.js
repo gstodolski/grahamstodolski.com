@@ -3,7 +3,7 @@ function init() {
   const OLIVE = [[96, 128, 74], [82, 114, 66], [112, 142, 86]], CLAY = [[176, 118, 56], [164, 106, 48], [186, 130, 66], [170, 112, 50]], SPECK = [[148, 148, 86], [160, 158, 98], [136, 140, 78], [150, 150, 90], [142, 116, 62], [62, 104, 70]], GREEN = [[15, 64, 48], [12, 54, 41], [20, 76, 57], [10, 46, 36], [17, 68, 58]], SAGE = [[132, 172, 142], [118, 160, 130], [148, 186, 156], [108, 150, 124]], CREAM = [[247, 238, 212], [240, 229, 198], [252, 245, 224], [234, 221, 188]];
   const WALL = [[238, 237, 230], [15, 74, 55], [176, 118, 56], [132, 172, 142]];
   let seed = 5; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647, css = (c, k = 1) => `rgb(${c.map((v) => Math.min(255, v * k) | 0).join()})`;
-  let W, H, R, wide, tw, th, base, letters, cream, tiles, bits, box, raf = 0, sweep = calm ? 1 : 0, last = 0;
+  let W, H, R, wide, tw, th, base, letters, cream, gems, tiles, bits, box, raf = 0, sweep = calm ? 1 : 0, last = 0;
   let clean; const glow = [...Array(9)].map(() => []);
   const light = { x: 0, y: 0 }, rest = { x: 0, y: 0 }; let goal = rest;
   const layer = () => { const c = document.createElement('canvas'); c.width = Math.round(W * R); c.height = Math.round(H * R); const q = c.getContext('2d'); q.scale(R, R); return q; };
@@ -60,16 +60,17 @@ function init() {
     for (let i = 0; i < n; i++) { const A = spot(st, cut[i] + gap), B = spot(st, cut[i + 1] - gap), [a0, a1] = across(A[2]), [b0, b1] = across(B[2]), pt = (P, d) => [P[0] + P[3] * d, P[1] + P[4] * d], k = [pt(A, a0 + gap), pt(B, b0 + gap), pt(B, b1 - gap), pt(A, a1 - gap)]; q.fillStyle = css(set[rnd() * set.length | 0], .94 + rnd() * .1); q.beginPath(); k.forEach(([x, y], j) => j ? q.lineTo(x, y) : q.moveTo(x, y)); q.fill(); if (keep) cream.push([k, (A[0] + B[0]) / 2 + (rnd() - .5) * 150, (A[1] + B[1]) / 2 + (rnd() - .5) * 110]); }
   }
   // Vickers-style stepped lozenge, set flush into the band
+  // Lozenges go on the top layer with the lettering, so the light on the band never washes them out
   function motif(q, cx, y, h, t) {
     const n = Math.max(5, Math.round(h / t) | 1), s = h / n, m = (n - 1) / 2, set = [CREAM, CLAY, GREEN, SPECK];
     for (let d = -3; d <= 3; d++) { const c = Math.abs(d), X = cx + d * h * .98, ring = m - (c === 0 ? 0 : c === 1 ? m * .36 : m * .66); if (c > 2) continue;
-      for (let j = -m; j <= m; j++) for (let i = -m; i <= m; i++) { const k = Math.abs(i) + Math.abs(j); if (k > ring + .2) continue; const e = ring - k, col = c ? (e < 1 ? GREEN : CLAY) : e < 1 ? GREEN : e < 2.1 ? CLAY : e < 3.1 ? GREEN : CREAM; const px = X + (i - .5) * s, py = y + (j + m) * s; q.fillStyle = '#23382c'; q.fillRect(px - .3, py - .3, s + .6, s + .6); q.fillStyle = css(col[rnd() * col.length | 0], .95 + rnd() * .1); q.fillRect(px + .35, py + .35, s - .7, s - .7); bits.push([px + .35, py + .35, s - .7, s - .7, (rnd() - .5) * 190, (rnd() - .5) * 150]); }
+      for (let j = -m; j <= m; j++) for (let i = -m; i <= m; i++) { const k = Math.abs(i) + Math.abs(j); if (k > ring + .2) continue; const e = ring - k, col = c ? (e < 1 ? GREEN : CLAY) : e < 1 ? GREEN : e < 2.1 ? CLAY : e < 3.1 ? GREEN : CREAM; const px = X + (i - .5) * s, py = y + (j + m) * s; q.fillStyle = '#23382c'; q.fillRect(px - .3, py - .3, s + .6, s + .6); q.fillStyle = css(col[rnd() * col.length | 0], .95 + rnd() * .1); q.fillRect(px + .35, py + .35, s - .7, s - .7); const gem = [px + .35, py + .35, s - .7, s - .7, (rnd() - .5) * 40, (rnd() - .5) * 40]; if (col !== GREEN) gems.push(gem); }
     }
   }
   function layout() {
     const nw = cv.clientWidth; if (!nw) return; wide = nw;
     // Big screens draw the same wall, magnified by --u from the stylesheet
-    const u = parseFloat(getComputedStyle(cv).getPropertyValue('--u')) || 1; W = nw / u; R = Math.min(devicePixelRatio || 1, 2) * u; seed = 5; bits = []; cream = [];
+    const u = parseFloat(getComputedStyle(cv).getPropertyValue('--u')) || 1; W = nw / u; R = Math.min(devicePixelRatio || 1, 2) * u; seed = 5; bits = []; cream = []; gems = [];
     const phone = W < 700, pad = W <= 640 ? 20 : 32, w = Math.min(1184, W) - pad * 2, x0 = (W - w) / 2, cols = phone ? 7 : Math.max(8, Math.round(w / 80)); tw = w / cols; th = tw / 2;
     const band = phone ? 44 : 66, above = phone ? 2 : 2, below = phone ? 2 : 3, k = phone ? .62 : 1, bit = phone ? 4.6 : 7, tile = phone ? 11 : 17, edge = tile + (phone ? 8 : 13);
     const lines = phone ? ['GRAHAM', 'STODOLSKI'] : ['GRAHAM STODOLSKI'], cap = (w - edge * 2 - (phone ? 20 : 48)) / Math.max(...lines.map(measure)), lead = cap * 1.34, block = cap + lead * (lines.length - 1), rows = Math.ceil((block + edge * 2 + cap * .36) / th);
@@ -80,7 +81,9 @@ function init() {
     tiles.forEach((t) => face(q, t, 1));
     // Band along the top, with stepped lozenges set into it
     grout(q, 0, 0, W, band, '#3c3a2c'); const b = 11 * k, o = 5 * k; squares(q, 0, 0, W, band, b, false); course(q, 0, b, W, o, GREEN, o, false, true); course(q, 0, band - b - o, W, o, GREEN, o, false, true); course(q, 0, b + o, W, band - (b + o) * 2, SAGE, bit, false, true);
-    const step = w / (phone ? 2 : u > 1 ? 3 : 4); for (let x = x0 + step / 2 - Math.ceil(x0 / step + 1) * step; x < W + step; x += step) motif(q, x, b + o, band - (b + o) * 2, bit * .72);
+    const step = w / (phone ? 2 : u > 1 ? 3 : 4); for (let x = x0 + step / 2 - Math.ceil(x0 / step + 1) * step; x < W + step; x += step) motif(letters, x, b + o, band - (b + o) * 2, bit * .72);
+    // On a strip this thin the light should read as one smooth pool, not scattered sparkle
+    for (const t of bits) { t[4] *= .2; t[5] *= .2; }
     // The name tablet: square tile frame, a speckled olive line, then thin courses of green
     const [bx, by, bw, bh] = box, e = edge - tile, o1 = e * .3; shadow(q, bx, by, bw, bh); grout(q, bx, by, bw, bh, '#4a3a20'); squares(q, bx, by, bw, bh, tile);
     grout(q, bx + tile, by + tile, bw - tile * 2, bh - tile * 2, '#0d241b'); frame(q, bx + tile, by + tile, bw - tile * 2, bh - tile * 2, o1, GREEN, o1); frame(q, bx + tile + o1, by + tile + o1, bw - (tile + o1) * 2, bh - (tile + o1) * 2, e - o1, SPECK, (e - o1) / 2);
@@ -102,10 +105,12 @@ function init() {
     const S = Math.max(120, W * .13), shine = (x, y) => { const d = ((x - light.x) ** 2 + ((y - light.y) * 1.25) ** 2) / (2 * S * S); return d > 5 ? 0 : Math.exp(-d); };
     g.save(); g.beginPath(); g.rect(0, 0, W, H); g.rect(box[0], box[1], box[2], box[3]); const top = tiles[0].y; if (clean) for (const p of clean.keep) if (p[3] > top) g.rect(p[0], top, p[2], p[3] - top); g.clip('evenodd'); const m = Math.max(.5, th * .022);
     for (const t of tiles) { const a = shine(t.x + tw / 2 + t.nx, t.y + th / 2 + t.ny); if (a < .03) continue; const gr = g.createLinearGradient(t.x, t.y, t.x + tw, t.y + th), s = t.v ? .5 : .95; gr.addColorStop(0, `rgba(255,253,244,${a * s})`); gr.addColorStop(.5, `rgba(255,253,244,${a * s * .55})`); gr.addColorStop(1, `rgba(255,253,244,${a * s * .85})`); g.fillStyle = gr; g.fillRect(t.x + m, Math.max(top, t.y + m), tw - m * 2, th - m * 2); }
-    g.restore(); g.save(); g.globalCompositeOperation = 'soft-light'; const far = S * 2.3; g.fillStyle = '#fff8dc'; for (let lv = 1; lv < 9; lv++) glow[lv].length = 0;
-    for (const b of bits) { if (Math.abs(b[0] + b[4] - light.x) > far) continue; const lv = Math.round(shine(b[0] + b[4], b[1] + b[5]) * 8); if (lv) glow[lv].push(b); }
-    for (let lv = 1; lv < 9; lv++) { g.globalAlpha = lv * .1; g.beginPath(); for (const b of glow[lv]) g.rect(b[0], b[1], b[2], b[3]); g.fill(); }
-    g.restore(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(letters.canvas, 0, 0); g.setTransform(R, 0, 0, R, 0, 0); g.save(); g.fillStyle = '#fffdf2'; for (let lv = 1; lv < 9; lv++) glow[lv].length = 0;
+    g.restore(); g.save(); g.globalCompositeOperation = 'soft-light'; const far = S * 2.3; g.fillStyle = '#fff8dc';
+    const lit = (list, k) => { for (let lv = 1; lv < 9; lv++) glow[lv].length = 0;
+      for (const b of list) { if (Math.abs(b[0] + b[4] - light.x) > far) continue; const lv = Math.round(shine(b[0] + b[4], b[1] + b[5]) * 8); if (lv) glow[lv].push(b); }
+      for (let lv = 1; lv < 9; lv++) { g.globalAlpha = lv * k; g.beginPath(); for (const b of glow[lv]) g.rect(b[0], b[1], b[2], b[3]); g.fill(); } };
+    lit(bits, .1);
+    g.restore(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(letters.canvas, 0, 0); g.setTransform(R, 0, 0, R, 0, 0); g.save(); g.globalCompositeOperation = 'soft-light'; g.fillStyle = '#fff8dc'; lit(gems, .08); g.restore(); g.save(); g.fillStyle = '#fffdf2'; for (let lv = 1; lv < 9; lv++) glow[lv].length = 0;
     for (const c of cream) { if (Math.abs(c[1] - light.x) > far) continue; const lv = Math.round(shine(c[1], c[2]) * 8); if (lv) glow[lv].push(c[0]); }
     for (let lv = 1; lv < 9; lv++) { g.globalAlpha = lv * .085; g.beginPath(); for (const k of glow[lv]) { g.moveTo(k[0][0], k[0][1]); g.lineTo(k[1][0], k[1][1]); g.lineTo(k[2][0], k[2][1]); g.lineTo(k[3][0], k[3][1]); g.closePath(); } g.fill(); } g.restore();
   }
