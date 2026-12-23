@@ -3,10 +3,10 @@ function init() {
   const OLIVE = [[96, 128, 74], [82, 114, 66], [112, 142, 86]], CLAY = [[176, 118, 56], [164, 106, 48], [186, 130, 66], [170, 112, 50]], SPECK = [[148, 148, 86], [160, 158, 98], [136, 140, 78], [150, 150, 90], [142, 116, 62], [62, 104, 70]], GREEN = [[15, 64, 48], [12, 54, 41], [20, 76, 57], [10, 46, 36], [17, 68, 58]], SAGE = [[132, 172, 142], [118, 160, 130], [148, 186, 156], [108, 150, 124]], CREAM = [[247, 238, 212], [240, 229, 198], [252, 245, 224], [234, 221, 188]];
   const WALL = [[238, 237, 230], [15, 74, 55], [176, 118, 56], [132, 172, 142]];
   let seed = 5; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647, css = (c, k = 1) => `rgb(${c.map((v) => Math.min(255, v * k) | 0).join()})`;
-  let W, H, R, tw, th, base, letters, cream, tiles, bits, box, raf = 0, sweep = calm ? 1 : 0, last = 0;
+  let W, H, R, wide, tw, th, base, letters, cream, tiles, bits, box, raf = 0, sweep = calm ? 1 : 0, last = 0;
   let clean; const glow = [...Array(9)].map(() => []);
   const light = { x: 0, y: 0 }, rest = { x: 0, y: 0 }; let goal = rest;
-  const layer = () => { const c = document.createElement('canvas'); c.width = W * R; c.height = H * R; const q = c.getContext('2d'); q.scale(R, R); return q; };
+  const layer = () => { const c = document.createElement('canvas'); c.width = Math.round(W * R); c.height = Math.round(H * R); const q = c.getContext('2d'); q.scale(R, R); return q; };
 
   // Hand-cut mosaic: courses of glazed strip, broken into uneven pieces
   function course(q, x, y, w, h, set, size, down, keep, long = 1) {
@@ -67,18 +67,20 @@ function init() {
     }
   }
   function layout() {
-    const nw = cv.clientWidth; if (!nw) return; W = nw; R = Math.min(devicePixelRatio || 1, 2); seed = 5; bits = []; cream = [];
+    const nw = cv.clientWidth; if (!nw) return; wide = nw;
+    // Big screens draw the same wall, magnified by --u from the stylesheet
+    const u = parseFloat(getComputedStyle(cv).getPropertyValue('--u')) || 1; W = nw / u; R = Math.min(devicePixelRatio || 1, 2) * u; seed = 5; bits = []; cream = [];
     const phone = W < 700, pad = W <= 640 ? 20 : 32, w = Math.min(1184, W) - pad * 2, x0 = (W - w) / 2, cols = phone ? 7 : Math.max(8, Math.round(w / 80)); tw = w / cols; th = tw / 2;
     const band = phone ? 44 : 66, above = phone ? 2 : 2, below = phone ? 2 : 3, k = phone ? .62 : 1, bit = phone ? 4.6 : 7, tile = phone ? 11 : 17, edge = tile + (phone ? 8 : 13);
     const lines = phone ? ['GRAHAM', 'STODOLSKI'] : ['GRAHAM STODOLSKI'], cap = (w - edge * 2 - (phone ? 20 : 48)) / Math.max(...lines.map(measure)), lead = cap * 1.34, block = cap + lead * (lines.length - 1), rows = Math.ceil((block + edge * 2 + cap * .36) / th);
-    H = Math.round(band + th * (above + rows + below) + 10 * k); cv.style.height = H + 'px'; cv.width = W * R; cv.height = H * R;
+    H = Math.round(band + th * (above + rows + below) + 10 * k); cv.style.height = H * u + 'px'; cv.width = Math.round(W * R); cv.height = Math.round(H * R);
     letters = layer(); const old = tiles, q = base = layer(); tiles = []; grout(q, 0, 0, W, H, '#cdc9bc');
     const first = Math.floor(-x0 / tw) - 1, nr = above + rows + below; box = [x0, band + th * above, w, th * rows];
     for (let r = 0, i = 0; r < nr; r++) for (let c = first; c * tw + x0 < W + tw; c++, i++) { const x = x0 + (c - (r % 2) / 2) * tw, y = band + r * th; tiles.push({ x, y, k: .982 + rnd() * .03, nx: (rnd() - .5) * 230, ny: (rnd() - .5) * 170, v: old && old[i] && old.length ? old[i].v : 0, t: 0 }); }
     tiles.forEach((t) => face(q, t, 1));
     // Band along the top, with stepped lozenges set into it
     grout(q, 0, 0, W, band, '#3c3a2c'); const b = 11 * k, o = 5 * k; squares(q, 0, 0, W, band, b, false); course(q, 0, b, W, o, GREEN, o, false, true); course(q, 0, band - b - o, W, o, GREEN, o, false, true); course(q, 0, b + o, W, band - (b + o) * 2, SAGE, bit, false, true);
-    const step = w / (phone ? 2 : 4); for (let x = x0 + step / 2 - Math.ceil(x0 / step + 1) * step; x < W + step; x += step) motif(q, x, b + o, band - (b + o) * 2, bit * .72);
+    const step = w / (phone ? 2 : u > 1 ? 3 : 4); for (let x = x0 + step / 2 - Math.ceil(x0 / step + 1) * step; x < W + step; x += step) motif(q, x, b + o, band - (b + o) * 2, bit * .72);
     // The name tablet: square tile frame, a speckled olive line, then thin courses of green
     const [bx, by, bw, bh] = box, e = edge - tile, o1 = e * .3; shadow(q, bx, by, bw, bh); grout(q, bx, by, bw, bh, '#4a3a20'); squares(q, bx, by, bw, bh, tile);
     grout(q, bx + tile, by + tile, bw - tile * 2, bh - tile * 2, '#0d241b'); frame(q, bx + tile, by + tile, bw - tile * 2, bh - tile * 2, o1, GREEN, o1); frame(q, bx + tile + o1, by + tile + o1, bw - (tile + o1) * 2, bh - (tile + o1) * 2, e - o1, SPECK, (e - o1) / 2);
@@ -124,7 +126,7 @@ function init() {
   cv.onpointerleave = () => { goal = rest; wake(); };
   cv.onclick = (e) => { if (!clean) return; const t = hit(pos(e)); if (!t || t.t) return; t.was = t.v; t.v = (t.v + 1) % WALL.length; if (calm) { face(base, t, .999); patch(t); } else t.t = performance.now(); wake(); };
   const full = () => { clean = null; layout(); if (W) { snap(); draw(); } };
-  const ro = new ResizeObserver(() => { if (cv.clientWidth !== W) full(); });
+  const ro = new ResizeObserver(() => { if (cv.clientWidth !== wide) full(); });
   ro.observe(cv);
   return () => { ro.disconnect(); cancelAnimationFrame(raf); };
 }
